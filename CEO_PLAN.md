@@ -56,4 +56,4 @@ Puanlar 1–5 (5 = en iyi). "Müdahale" sütununda 5, sahibin en az iş yaptığ
 
 | Hafta | İndekslenen sayfa | Gösterim | Tıklama | Ziyaret | Gelir | Not |
 |---|---|---|---|---|---|---|
-| 2026-W49 | 0 | 0 | 0 | 0 | 0 TL | v1 hazır, yayın onayı bekleniyor |
+| 2026-W49 | 0 | 0 | 0 | 0 | 0 TL | v1 yayında: altug61.github.io/pricesthen (2026-12-02) |
