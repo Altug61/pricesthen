@@ -2,7 +2,7 @@
   "use strict";
   var cache = {};
   function load(iso) {
-    if (!cache[iso]) cache[iso] = fetch("/data/" + iso + ".json").then(function (r) { return r.json(); });
+    if (!cache[iso]) cache[iso] = fetch((window.PT_BASE || "") + "/data/" + iso + ".json").then(function (r) { return r.json(); });
     return cache[iso];
   }
   function money(c, v) {

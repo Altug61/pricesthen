@@ -15,6 +15,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 SITE = CONFIG["site_url"].rstrip("/")
+BASE = CONFIG.get("base_path", "").rstrip("/")  # e.g. "/pricesthen" on a GitHub project site
+
+
+def rebase(doc):
+    """Prefix root-relative links with BASE so the site works under a sub-path."""
+    if not BASE:
+        return doc
+    doc = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{BASE}/', doc)
+    return doc.replace("<head>", f'<head><script>window.PT_BASE="{BASE}"</script>', 1)
 BRAND = CONFIG["brand"]
 RAW = json.loads((ROOT / "data" / "cpi.json").read_text(encoding="utf-8"))
 FETCHED = RAW["fetched"]
@@ -189,7 +198,7 @@ Data: World Bank and US Bureau of Labor Statistics, updated {FETCHED}.</p>
 </body></html>"""
     out = DIST / path.lstrip("/") / "index.html" if path.endswith("/") else DIST / path.lstrip("/")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(doc, encoding="utf-8")
+    out.write_text(rebase(doc), encoding="utf-8")
     if canonical:
         SITEMAP.append(path)
 
@@ -512,7 +521,7 @@ def widget():
 <p class="small">Data: World Bank, US BLS · <a href="{SITE}/" target="_blank" rel="noopener">{e(BRAND)}</a></p>
 <script src="/app.js?v={CSS_V}" defer></script></body></html>"""
     (DIST / "widget").mkdir(parents=True, exist_ok=True)
-    (DIST / "widget" / "index.html").write_text(w, encoding="utf-8")
+    (DIST / "widget" / "index.html").write_text(rebase(w), encoding="utf-8")
 
 
 def data_files():

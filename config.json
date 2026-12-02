@@ -1,6 +1,7 @@
 {
   "brand": "PricesThen",
-  "site_url": "https://pricesthen.com",
+  "site_url": "https://altug61.github.io/pricesthen",
+  "base_path": "/pricesthen",
   "cname": "",
   "adsense_client": "",
   "ad_slots": {},
