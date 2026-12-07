@@ -498,6 +498,18 @@ Average yearly inflation between two years is (CPI(B) ÷ CPI(A))^(1 ÷ years) �
     priv = f"""<h1>Privacy</h1><p>{BRAND} does not ask for, store or sell personal information. Calculations run in your browser.</p>
 <p>If advertising is shown, Google and its partners may use cookies to serve ads based on your visits to this and other sites. You can opt out of personalised advertising at <a href="https://adssettings.google.com" rel="nofollow">Google Ads Settings</a>. Visitor counts, if collected, are aggregate and cookie-free.</p>"""
     page("/privacy/", f"Privacy | {BRAND}", "Privacy policy.", priv)
+    # Privacy policy for the owner's personal OAuth app (linked from its Google consent screen); kept out of search and the sitemap.
+    oauth_priv = """<h1>Florin Files Analytics: Privacy Policy</h1>
+<p>Last updated: 7 December 2026</p>
+<p>Florin Files Analytics is a personal OAuth application. It is used only by its owner, to read the owner's own YouTube channel data. It is not offered to the public.</p>
+<h2>Data accessed</h2><p>With the owner's consent, the app reads the owner's own YouTube Analytics reports and basic channel and video information through these read-only Google permissions:</p>
+<ul><li><code>yt-analytics.readonly</code>: YouTube Analytics reports</li><li><code>youtube.readonly</code>: channel and video details</li></ul>
+<p>The app cannot upload, edit or delete anything on YouTube.</p>
+<h2>How the data is used</h2><p>The data is used only to produce performance reports for the owner's own channel.</p>
+<h2>Sharing</h2><p>The data is not shared with anyone and is not sold to third parties.</p>
+<h2>Revoking access</h2><p>Access can be revoked at any time in <a href="https://myaccount.google.com/permissions" rel="nofollow">Google Account permissions</a>.</p>
+<h2>Contact</h2><p><a href="mailto:altugishak2@gmail.com">altugishak2@gmail.com</a></p>"""
+    page("/privacy.html", "Florin Files Analytics: Privacy Policy", "Privacy policy of the Florin Files Analytics app.", oauth_priv, canonical=False)
     embed = f"""<h1>Free inflation calculator for your website</h1>
 <p class="lead">Add a working inflation calculator for any of {len(COUNTRIES)} countries to your blog, school page or newsletter. It is free, has no ads and loads in a few kilobytes.</p>
 <p>Copy this code and paste it into your page. Change <code>c=USA</code> to another country code (for example <code>GBR</code>, <code>IND</code>, <code>TUR</code>).</p>
